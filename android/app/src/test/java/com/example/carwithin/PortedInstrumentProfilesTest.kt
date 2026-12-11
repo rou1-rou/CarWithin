@@ -34,11 +34,29 @@ class PortedInstrumentProfilesTest {
     fun zeehoAliasesKeepTheirOwnProfilesAndRejectNinebotName() {
         val ae6 = InstrumentModel.ZEEHO_AE6
         val qianjiang = InstrumentModel.QJ_SAISA_450
+        val qianjiang550es = InstrumentModel.QJ_SAISA_550_ES
 
         assertTrue(requireNotNull(ae6.profile).acceptsMediaSize(2048, 968))
         assertEquals(StreamProfile.Transport.ZEEHO_SE_PLUS_TCP, qianjiang.profile?.transport())
+        assertEquals(StreamProfile.Transport.ZEEHO_SE_PLUS_TCP, qianjiang550es.profile?.transport())
+        assertEquals(1280, qianjiang550es.profile?.width())
+        assertEquals(720, qianjiang550es.profile?.height())
         assertFalse(ae6.matches("DIRECT-9c4hIpQe5"))
         assertFalse(qianjiang.matches("DIRECT-9c4hIpQe5"))
+        // 赛 550ES 档识别 qj_moto_P2P_* 热点；赛 450 档仍只认 ZEEHO- 前缀，互不影响。
+        assertTrue(qianjiang550es.matches("qj_moto_P2P_4410"))
+        assertTrue(qianjiang550es.matches("QJ_MOTO_P2P_AB12"))
+        assertFalse(qianjiang.matches("qj_moto_P2P_4410"))
+        // 550ES 专用 HUName 校验：接受实测供应商代号与热点名本身，拒绝空/空白与无关字符串。
+        assertTrue(DeviceCatalog.matchesQj550EsHuName("qj_moto_P2P_4410", "GZLH03-DC0D"))
+        assertTrue(DeviceCatalog.matchesQj550EsHuName("qj_moto_P2P_4410", "qj_moto_P2P_4410"))
+        assertFalse(DeviceCatalog.matchesQj550EsHuName("qj_moto_P2P_4410", ""))
+        assertFalse(DeviceCatalog.matchesQj550EsHuName("qj_moto_P2P_4410", "   "))
+        assertFalse(DeviceCatalog.matchesQj550EsHuName("qj_moto_P2P_4410", "CFDL01-AB12"))
+        // 极核原厂规则保持不变，且 qj_moto 热点不会误入极核校验。
+        assertTrue(DeviceCatalog.matchesZeehoHuName("ZEEHO-abc123", "ZEEHO-abc123"))
+        assertFalse(DeviceCatalog.matchesZeehoHuName("ZEEHO-abc123", "qj_moto_P2P_4410"))
+        assertFalse(DeviceCatalog.matchesZeehoHuName("qj_moto_P2P_4410", "GZLH03-DC0D"))
     }
 
     @Test

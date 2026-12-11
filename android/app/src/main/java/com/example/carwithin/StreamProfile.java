@@ -40,7 +40,10 @@ public record StreamProfile(int width, int height, int fps, int bitrate, int rot
         return new StreamProfile(1600,770,25,6000000,0,Scale.FIT,Codec.H264,80,Transport.ZEEHO_TCP);
     }
     public static StreamProfile zeehoSePlus(){
-        return new StreamProfile(800,480,25,2500000,0,Scale.FIT,Codec.H264,80,Transport.ZEEHO_SE_PLUS_TCP);
+        return zeehoSePlus(800,480);
+    }
+    public static StreamProfile zeehoSePlus(int width,int height){
+        return new StreamProfile(width,height,25,2500000,0,Scale.FIT,Codec.H264,80,Transport.ZEEHO_SE_PLUS_TCP);
     }
     public static StreamProfile zeehoAe2(){
         return new StreamProfile(1024,480,25,2500000,0,Scale.FIT,Codec.H264,80,Transport.ZEEHO_AE2_TCP);
