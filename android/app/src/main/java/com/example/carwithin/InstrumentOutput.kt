@@ -52,7 +52,7 @@ internal enum class InstrumentModel(val title: String, val profile: StreamProfil
     CFMOTO_800MTX("春风 800MT-X（实验）", StreamProfile.easyConn(448, 736, 30, 3500000, StreamProfile.Transport.CFMOTO_800MTX_TCP)),
     ZEEHO_AE6("极核 AE6 系列 6.2 寸（实验）", StreamProfile.zeehoAe4i()),
     QJ_SAISA_450("钱江赛 450／骁 650（实验）", StreamProfile.zeehoSePlus()),
-    QJ_SAISA_550_ES("钱江赛 550ES（实验）", StreamProfile.zeehoSePlus(1280, 720)),
+    QJ_SAISA_550_ES("钱江赛 550ES（实验）", StreamProfile.qj550Es(1280, 720)),
     BENELLI_552X_2024("贝纳利 552X 24 款（实验）", StreamProfile.easyConn(800, 480, 30, 3500000)),
     KOVE_450_RALLY("凯越 450 Rally（实验）", StreamProfile.thinkerRide(1280, 640)),
     KOVE_800X("凯越 800X（实验）", StreamProfile.thinkerRide(600, 1024)),

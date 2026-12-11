@@ -30,18 +30,19 @@ public final class DeviceCatalog {
         return selectedName.equals(huName) || huName.matches("CFDL[0-9]{2}-[A-Fa-f0-9]{4}");
     }
     /**
-     * 赛 550ES 专用 0x10010 名称校验，仅对 qj_moto_P2P_* 热点生效。
+     * 赛 550ES 专用 0x10010 名称校验（仅在当前选中 550ES 档位时调用，与热点名解耦）。
      * 该仪表上报的 HUName 是供应商代号（实测 GZLH03-DC0D），既不是 ZEEHO- 也不是 CFDL 前缀，
      * 因此不能复用极核原厂规则。P2P 组所有者已由 P2pController 核对（MAC/IP），这里只要求
-     * HUName 非空，并接受已知的钱江/供应商代号前缀，避免对任意字符串放行。
+     * HUName 非空，并接受已知的钱江/供应商代号前缀或与所选热点同名，避免对任意字符串放行。
      * 注意：本方法只做匹配，不打印 HUID 等身份字段。
      */
     static boolean matchesQj550EsHuName(String selectedName, String huName) {
-        if (!qjMotoCandidate(selectedName) || huName == null) return false;
+        if (huName == null) return false;
         String name = huName.trim();
         if (name.isEmpty()) return false;
         return name.matches("(?i)GZLH[0-9]{2}-[A-Fa-f0-9]{4}")
-                || name.matches("(?i)qj_moto_p2p_[A-Za-z0-9]+");
+                || name.matches("(?i)qj_moto_p2p_[A-Za-z0-9]+")
+                || (selectedName != null && selectedName.equals(name));
     }
 
     public static boolean shouquCandidate(String name) {

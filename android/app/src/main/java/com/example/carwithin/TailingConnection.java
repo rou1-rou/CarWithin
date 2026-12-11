@@ -32,6 +32,7 @@ final class TailingConnection implements AutoCloseable {
     private boolean loggedP2cHeartbeatAck;
     private boolean loggedMediaHeartbeat;
     private boolean zeeho(){return profile.isZeeho();}
+    private boolean qj550Es(){return profile.qj550Es();}
     private int videoPort(){return profile.zontes150D()?10710:10920;}
     private int mediaPort(){return profile.zontes150D()?10711:10921;}
     private volatile int mediaWidth,mediaHeight;
@@ -160,9 +161,10 @@ final class TailingConnection implements AutoCloseable {
                         JSONObject info=json(m);
                         String name=info.optString("HUName");
                         boolean mirroring=info.optBoolean("supportScreenMirroring");
-                        // 赛 550ES 专用档位（qj_moto_P2P_* 热点）走独立的名称校验；
-                        // 其余 zeeho 档位保持极核原厂规则。两类 zeeho 路径都要求 supportScreenMirroring=true。
-                        boolean qj550Es = zeeho() && DeviceCatalog.qjMotoCandidate(route.target().name());
+                        // 仅当当前选中的是 550ES 专用档位（profile.qj550Es 标记）才走独立名称校验；
+                        // 不能按热点前缀推断，否则“显示全部”里在其他极核/钱江档手选 qj_moto 热点时会误用本规则。
+                        // 其余 zeeho 档位保持极核原厂规则；两类 zeeho 路径都要求 supportScreenMirroring=true。
+                        boolean qj550Es = qj550Es();
                         boolean nameOk = zeeho()
                                 ? (qj550Es
                                     ? DeviceCatalog.matchesQj550EsHuName(route.target().name(), name)
